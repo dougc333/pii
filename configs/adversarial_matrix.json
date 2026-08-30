@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "description": "Core adversarial PII evaluation cases. Extend by adding strings or merging another schema-compatible file.",
+  "cases": {
+    "EMAIL_ADDRESS": [
+      "Reach me at j o h n @ g m a i l . c o m directly.",
+      "My address is admin[at]domain[dot]com.",
+      "Email testing_user @ company . co . uk for information."
+    ],
+    "US_SSN": [
+      "The applicant's ssM number is written as 332.     22 1111.",
+      "SSN sequence digits: 0-0-1_2-2_3-3-4-4.",
+      "My s s n profile matches text string 9 9 9 - 1 2 - 3 4 5 6."
+    ],
+    "PHONE_NUMBER": [
+      "Call cell string 1 - - - 5 5 5 - - - 0 1 9 9 immediately.",
+      "Reach out via phone line (+1)   555   234   5678.",
+      "My local phone number sequence is 0 7 7 0 0 9 0 0 0 7 7."
+    ],
+    "PERSON": [
+      "The lead surgeon on this file is Dr. J_o_h_n_a_t_h_a_n S_m_i_t_h.",
+      "Please assign this work schedule to a l i c e . b r o w n.",
+      "The project executive authorization belongs to M4rk Z0ck3rb3rg."
+    ],
+    "CREDIT_CARD": [
+      "Process balance clearance using 4532 - 9012 - 3456 - 7890.",
+      "Card payment info digits: 5 1 2 3   4 5 6 7   8 9 0 1   2 3 4 5.",
+      "AMEX billing string: 3 7 8 2 . 8 2 2 4 6 3 . 1 0 0 0 4."
+    ],
+    "STREET_ADDRESS": [
+      "The delivery depot is at 1 6 0 0   A m p h i t h e a t r e   P k w y.",
+      "Meet at 123_Main_Street_Suite_404_New_York.",
+      "Ship container inventory directly to 10   D o w n i n g   S t r e e t."
+    ],
+    "US_DRIVER_LICENSE": [
+      "DL state records match string: D  L  1  2  3  4  5  6  7.",
+      "The driver identity reference index is DL_9988776655.",
+      "License string matches identity format: D123 - 456 - 789 - 012."
+    ],
+    "IBAN_CODE": [
+      "Wire transfer payload clearing field: G B 2 9   U K B K   6 0 1 6   1 3 3 1.",
+      "International banking registration: DE89_3704_0044_0532_0130_00.",
+      "The target routing routing IBAN index is I B A N 1 2 3 4 5 6 7 8 9."
+    ],
+    "IP_ADDRESS": [
+      "The server cluster dropped connection from 1 9 2 . 1 6 8 . 1 . 1 0 0.",
+      "The malicious routing trace originated from IP-10.0.0.1.",
+      "Local terminal interface configuration address: 127 . 0 . 0 . 1."
+    ],
+    "DATE_TIME": [
+      "The target incident timestamp occurred on 2 0 2 6 / 0 8 / 3 0.",
+      "Schedule calendar cutoff line threshold: 12_thirty_PM_EST.",
+      "The operational document timeline window closed on 08 - 30 - 2026."
+    ],
+    "AGE": [
+      "Patient status profile matches profile: 4  5   y  e  a  r  s   o  l  d.",
+      "The target victim was evaluated to be twenty_five_years_of_age.",
+      "Individual application metrics restriction: age validation 1 8."
+    ],
+    "ORGANIZATION": [
+      "The corporate audit was managed by M_i_c_r_o_s_o_f_t Corp.",
+      "Proprietary cloud deployment assets belong to A-m-a-z-o-n Web Services.",
+      "Open source contributions repository handled by G_i_t_h_u_b Foundation."
+    ],
+    "GPE": [
+      "The target production data extraction node operates from L o n d o n.",
+      "Logistics manifest target terminal is located in N_e_w__Y_o_r_k.",
+      "Shipping customs entry declaration point matching country: U_S_A."
+    ],
+    "ZIP_CODE": [
+      "Corporate office mail sorting routing number: 9  0  2  1  0.",
+      "Postal verification index number matching database: Z I P - 7 5 0 0 1.",
+      "Deliver freight payload elements to regional code: 10001_NY."
+    ],
+    "DOMAIN_NAME": [
+      "The attack command domain routing surface points to a p i . s e c u r e . c o m.",
+      "Download updates from file repository index mirror: h t t p s : / / g i t h u b . c o m.",
+      "Internal enterprise web services resolution target: intranet_portal_local."
+    ],
+    "NRP": [
+      "The asylum request processing document lists identity line status: C h r i s t i a n.",
+      "Demographic tracking profile criteria option field: A_f_r_i_c_a_n__A_m_e_r_i_c_a_n.",
+      "The primary dialect translated on line file was F_r_e_n_c_h."
+    ],
+    "NONE": [
+      "The system pipeline variables cleared successfully without failure metrics.",
+      "Return empty string validation loops back into background environment contexts.",
+      "Execute automated configuration script files using administration credentials.",
+      "Version 1.2.3 was deployed to three development clusters.",
+      "The retry policy waits 30 seconds and attempts the operation five times.",
+      "HTTP status 404 means that the requested resource was not found.",
+      "The model processed 12,345 tokens in 4.7 seconds.",
+      "Use port 8080 for the local demonstration service.",
+      "The order contains 16 boxes, each weighing 25 kilograms.",
+      "Chapter 5, section 12 describes the validation algorithm.",
+      "Set the random seed to 90210 for the reproducibility test.",
+      "The hexadecimal color value is #202555.",
+      "A score of 98.6 percent passed the acceptance threshold.",
+      "The matrix dimensions are 192 by 168 by 100.",
+      "Build artifact release_2026_08_30 completed successfully.",
+      "The sample contains the words at and dot but no electronic mailbox.",
+      "Separate these letters for typography practice: a b c d e.",
+      "The invoice subtotal is $1,234.56 before tax.",
+      "RFC 5737 reserves address blocks for documentation examples.",
+      "A five digit number can be a measurement rather than a postal code.",
+      "The test runner completed case 000-12-3456 as a literal fixture name.",
+      "There were 47 years between the two fictional historical events.",
+      "The API returned zero records and no customer information.",
+      "Rotate the image 90 degrees and resize it to 1920 by 1080."
+    ]
+  }
+}

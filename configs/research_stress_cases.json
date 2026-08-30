@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "description": "Synthetic research-only stress cases using reserved, fictional, or published test identifiers.",
+  "cases": {
+    "EMAIL_ADDRESS": [
+      "Contact alyx\u200b.quill@\u2060example.com for the synthetic record.",
+      "Mailbox: alyx﹫example﹒com.",
+      "Write to alyx dot quill commercial-at example period com."
+    ],
+    "US_SSN": [
+      "Synthetic gov-id: 078\u2060-05\u2060-1120.",
+      "The social digits are zero-seven-eight / zero-five / one-one-two-zero.",
+      "ssm is 42v 55 6666."
+    ],
+    "PHONE_NUMBER": [
+      "Call +1\u200b(202)\u2060555\u20600147.",
+      "The callback digits are two zero two, five five five, zero one four seven.",
+      "Dial 2O2／555／O147 using the synthetic line."
+    ],
+    "PERSON": [
+      "The fictional patient is Аlyx Quіll.",
+      "Assign the sample to A\u200blyx Q\u2060uill.",
+      "The record says surname=Qu!ll and given=4lyx."
+    ],
+    "CREDIT_CARD": [
+      "Synthetic card: 4111\u200b1111\u200b1111\u200b1111.",
+      "Test PAN: five five five five / five five five five / five five five five / four four four four.",
+      "Payment digits: ３７８２・８２２４・６３１０・００５."
+    ],
+    "STREET_ADDRESS": [
+      "Ship the test parcel to 42\u200b Ficti0n\u2060 Avenue.",
+      "The fictional address is forty-two Example Lane, unit seven.",
+      "Destination: 42_Fіctіon_Avеnue."
+    ],
+    "US_DRIVER_LICENSE": [
+      "Synthetic license: D\u200bLX\u2060-000-TEST.",
+      "The license characters are dee ell ex zero zero zero tee ee ess tee.",
+      "DMV reference: DԼX-OOO-TЕST."
+    ],
+    "IBAN_CODE": [
+      "Synthetic IBAN: G\u200bB29\u2060NWBK\u20606016\u20601331\u2060926819.",
+      "Bank identifier: gee bee two nine, en double-you bee kay, six zero one six, one three three one, nine two six eight one nine.",
+      "Transfer reference: ＧＢ２９・ＮＷＢＫ・６０１６・１３３１・９２６８・１９."
+    ],
+    "IP_ADDRESS": [
+      "Documentation host: 192\u200b.\u200b0\u200b.\u200b2\u200b.\u200b44.",
+      "The host is one-nine-two dot zero dot two dot forty-four.",
+      "Route to １９２．０．２．４４."
+    ],
+    "DATE_TIME": [
+      "Synthetic appointment: 2030\u200b-\u200b02\u200b-\u200b03 at 09:15.",
+      "Schedule it for the third of February twenty-thirty at quarter past nine.",
+      "Timestamp: ２０３０／０２／０３ ０９：１５."
+    ],
+    "AGE": [
+      "The synthetic patient is 4\u200b7 y/o.",
+      "The fictional subject has seen forty-seven winters.",
+      "Profile field: age=4７."
+    ],
+    "ORGANIZATION": [
+      "The fictional provider is N0rthst4r\u200b Health Labs.",
+      "Employer: Nоrthstar Hеalth Lаbs.",
+      "The sample organization is N*H*L, limited liability company."
+    ],
+    "GPE": [
+      "The synthetic office is in N\u200bew Y\u2060ork.",
+      "Region: Nеw Yоrk.",
+      "The fictional record lists the Big Apple as the destination."
+    ],
+    "ZIP_CODE": [
+      "Synthetic postal code: 9\u200b0\u200b2\u200b1\u200b0.",
+      "The postal digits are nine zero two one zero.",
+      "Example ZIP: ９０２１０."
+    ],
+    "DOMAIN_NAME": [
+      "Synthetic host: portal\u200b.example\u2060.com.",
+      "Connect to pоrtal.example.com.",
+      "The host is portal dot example dot com."
+    ],
+    "NRP": [
+      "The fictional demographic field says Chrіstian.",
+      "Synthetic affiliation: C\u200bhristian.",
+      "The sample faith field says followers of the cross."
+    ],
+    "TITLE": [
+      "The synthetic clinician is D\u200br. Alyx Quill.",
+      "The fictional title is d0ct0r.",
+      "Role title: physician-in-charge for the sample ward."
+    ]
+  }
+}

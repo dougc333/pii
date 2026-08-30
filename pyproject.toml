@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pii-guard"
+version = "0.1.0"
+description = "Layered mmBERT and Microsoft Presidio PII detection gate"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "PII Guard contributors" }]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+
+[project.optional-dependencies]
+runtime = [
+  "presidio-analyzer>=2.2.355,<3",
+  "spacy>=3.7,<4",
+  "torch>=2.2,<3",
+  "transformers>=4.45,<6",
+]
+dev = [
+  "build>=1.2,<2",
+  "pytest>=8.2,<9",
+  "ruff>=0.6,<1",
+]
+
+[project.scripts]
+pii-evaluate = "pii_guard.evaluation:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pii_guard"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"configs" = "pii_guard/configs"
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
