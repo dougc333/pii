@@ -38,6 +38,7 @@ src/pii_guard/
   config.py                     Validated configuration loaders
   detector.py                   Reusable PIIDetector class
   evaluation.py                 Comparison CLI
+  tracing.py                    Local OpenTelemetry/LangChain tracing
 tests/                           Dependency-light unit tests
 .github/workflows/ci.yml         GitHub Actions lint/test/build workflow
 ```
@@ -124,3 +125,55 @@ Duplicate strings in merged files are removed within each entity category.
 
 Use a reviewed configuration change and benchmark run for every threshold,
 normalization, recognizer, dependency or model revision change.
+
+## Local LangChain tracing without LangSmith
+
+The optional tracing module uses [OpenTelemetry](https://opentelemetry.io/) and
+[OpenLLMetry's LangChain instrumentation](https://github.com/traceloop/openllmetry/tree/main/packages/opentelemetry-instrumentation-langchain).
+Spans are exported over OTLP to a local Jaeger container. No trace is sent to
+LangSmith, and no LangSmith account or API key is involved. LangChain may still
+install its `langsmith` client library as a transitive dependency, but this
+implementation disables that exporter and never configures its credentials.
+
+Install the tracing stack and local Ollama demo dependency:
+
+```bash
+python -m pip install -e '.[tracing,tracing-demo]'
+docker compose -f docker-compose.tracing.yml up -d
+ollama pull llama3.1:8b
+python examples/local_langchain_tracing.py
+```
+
+Open [Jaeger at localhost:16686](http://localhost:16686), select
+`pii-guard-local-demo`, and search for traces. The explicit
+`trace_workflow()` parent span keeps every LangChain model/tool call for one
+request in the same trace.
+
+Content capture is disabled by default with `TRACELOOP_TRACE_CONTENT=false`,
+and LangSmith tracing is disabled by the initializer. Keep it that way for PHI
+workloads. Span attributes accept only the `app.*` namespace and reject common
+sensitive field names. Use a random opaque request ID for correlation; never
+put prompts, completions, patient/member data, claim IDs, or document contents
+in span names, attributes, logs, or resource labels.
+
+In an application, configure tracing once during startup:
+
+```python
+from uuid import uuid4
+
+from pii_guard import configure_tracing, trace_workflow
+
+tracing = configure_tracing()
+
+with trace_workflow(
+    "claims-assistant.request",
+    attributes={"app.request.id": str(uuid4())},
+    runtime=tracing,
+):
+    result = chain.invoke(request)
+
+tracing.shutdown()
+```
+
+For a non-local deployment, point `TracingConfig.otlp_endpoint` at your own
+OpenTelemetry Collector and keep the same content/attribute restrictions.

@@ -29,6 +29,15 @@ dev = [
   "pytest>=8.2,<9",
   "ruff>=0.6,<1",
 ]
+tracing = [
+  "opentelemetry-api>=1.44,<2",
+  "opentelemetry-exporter-otlp-proto-http>=1.44,<2",
+  "opentelemetry-instrumentation-langchain>=0.62.3,<1",
+  "opentelemetry-sdk>=1.44,<2",
+]
+tracing-demo = [
+  "langchain-ollama>=1.1,<2",
+]
 
 [project.scripts]
 pii-evaluate = "pii_guard.evaluation:main"
