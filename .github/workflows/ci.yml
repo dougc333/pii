@@ -1,14 +1,21 @@
 name: CI
 
 on:
-  push:
   pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
-  test:
+  unit-tests:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -16,8 +23,8 @@ jobs:
         python-version: ["3.11", "3.12"]
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
@@ -29,3 +36,58 @@ jobs:
         run: pytest
       - name: Build package
         run: python -m build
+
+  detector-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface/hub
+          key: hf-${{ runner.os }}-${{ hashFiles('configs/presidio.conf') }}
+      - name: Install detector dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[runtime]'
+          python -m spacy download en_core_web_lg
+      - name: Run detector benchmark
+        run: pii-evaluate --output results/evaluation.json
+      - name: Measure and enforce binary rates
+        run: python scripts/check_quality.py results/evaluation.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: detector-quality-results
+          path: results/evaluation.json
+          if-no-files-found: error
+
+  publish-readme-metrics:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [unit-tests, detector-quality]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v8
+        with:
+          name: detector-quality-results
+          path: results
+      - name: Update README metrics
+        run: |
+          python scripts/check_quality.py results/evaluation.json --readme README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "README metrics are already current."
+          else
+            git commit -m "docs: update detector quality metrics [skip ci]"
+            git push
+          fi
