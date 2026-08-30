@@ -33,6 +33,7 @@ results/
 .idea/
 .vscode/
 *.swp
+.ipynb_checkpoints/
 
 # Local model/download caches
 .cache/
