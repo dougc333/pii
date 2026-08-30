@@ -26,6 +26,7 @@ runtime = [
 ]
 dev = [
   "build>=1.2,<2",
+  "langchain-core>=1.1,<2",
   "pytest>=8.2,<9",
   "ruff>=0.6,<1",
 ]

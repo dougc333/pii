@@ -1292,6 +1292,7 @@ source = { editable = "." }
 [package.optional-dependencies]
 dev = [
     { name = "build" },
+    { name = "langchain-core" },
     { name = "pytest" },
     { name = "ruff" },
 ]
@@ -1314,6 +1315,7 @@ tracing-demo = [
 [package.metadata]
 requires-dist = [
     { name = "build", marker = "extra == 'dev'", specifier = ">=1.2,<2" },
+    { name = "langchain-core", marker = "extra == 'dev'", specifier = ">=1.1,<2" },
     { name = "langchain-ollama", marker = "extra == 'tracing-demo'", specifier = ">=1.1,<2" },
     { name = "opentelemetry-api", marker = "extra == 'tracing'", specifier = ">=1.44,<2" },
     { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'tracing'", specifier = ">=1.44,<2" },
